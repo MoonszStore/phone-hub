@@ -109,6 +109,8 @@ jobs:
           pip install buildozer cython
 
       - name: Install Android build-tools manually
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_ROOT"
@@ -120,6 +122,8 @@ jobs:
           yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "build-tools;34.0.0" "platform-tools" "platforms;android-33"
 
       - name: Build APK
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: buildozer -v android debug
 
       - name: Show APK outputs
