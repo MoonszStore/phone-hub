@@ -3,37 +3,19 @@
 
 [app]
 
-# (str) Title of your application
 title = Phone Hub
-
-# (str) Package name
 package.name = phonehub
-
-# (str) Package domain (needed for android/ios packaging)
 package.domain = org.moonsz
-
-# (str) Source code where the main.py live
 source.dir = .
-
-# (list) Source files to include
 source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,txt,json,html,js,css,mp3,wav,ogg,gif,xml
-
-# (list) Source files to exclude
 source.exclude_exts = spec,pyc,pyo
-
-# (list) List of directory to exclude
 source.exclude_dirs = tests, bin, venv, .venv, .git, .github, dist, build, __pycache__
-
-# (str) Application versioning
 version = 0.1.0
 
-# (list) Application requirements (comma separated)
-requirements = python3==3.11.9,kivy==2.3.0,plyer
+# Убрали фиксацию python3 — Buildozer сам подберёт версию под hostpython3
+requirements = python3,kivy==2.3.0,plyer
 
-# (str) Supported orientation
 orientation = portrait
-
-# (bool) Indicate if the application should be fullscreen or not
 fullscreen = 0
 
 #------------------------------------------------------------------------------
@@ -47,13 +29,9 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a, armeabi-v7a
 android.logcat_filters = *:S python:D
 
-# Стабильная версия build-tools (не предрелиз rc)
 android.build_tools_version = 34.0.0
 
-# Разрешения для работы железа (камера, сеть, вибро, уведомления)
 android.permissions = CAMERA,INTERNET,VIBRATE,POST_NOTIFICATIONS,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
-
-# Detected entry: main.py
 
 #------------------------------------------------------------------------------
 # Buildozer settings
