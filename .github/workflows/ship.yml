@@ -10,6 +10,11 @@ on:
         required: false
         default: "apk,pip,pages"
 
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
   detect:
     runs-on: ubuntu-latest
@@ -94,6 +99,9 @@ jobs:
           head -40 buildozer.spec
           ls -la *.py 2>/dev/null | head -20 || true
 
+      - name: Pre-pull stable Buildozer image
+        run: docker pull kivy/buildozer:stable
+
       - name: Build APK with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         id: buildozer
@@ -101,6 +109,8 @@ jobs:
           command: buildozer -v android debug
           workdir: .
           buildozer_version: stable
+          image: kivy/buildozer:stable
+          pull_image: false
 
       - name: Show APK outputs
         if: always()
