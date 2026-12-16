@@ -28,7 +28,7 @@ source.exclude_dirs = tests, bin, venv, .venv, .git, .github, dist, build, __pyc
 version = 0.1.0
 
 # (list) Application requirements (comma separated)
-requirements = python3,kivy,plyer
+requirements = python3==3.11.9,kivy==2.3.0,plyer
 
 # (str) Supported orientation
 orientation = portrait
@@ -47,7 +47,7 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a, armeabi-v7a
 android.logcat_filters = *:S python:D
 
-# Указываем стабильную версию build-tools (не rc)
+# Стабильная версия build-tools (не предрелиз rc)
 android.build_tools_version = 34.0.0
 
 # Разрешения для работы железа (камера, сеть, вибро, уведомления)
