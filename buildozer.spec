@@ -47,6 +47,10 @@ android.accept_sdk_license = True
 android.archs = arm64-v8a, armeabi-v7a
 android.logcat_filters = *:S python:D
 
+# Явно указываем стабильную версию build-tools и запрещаем авто-обновление
+android.build_tools_version = 34.0.0
+android.skip_update = True
+
 # Разрешения для работы железа (камера, сеть, вибро, уведомления)
 android.permissions = CAMERA,INTERNET,VIBRATE,POST_NOTIFICATIONS,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
 
