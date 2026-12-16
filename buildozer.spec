@@ -4,13 +4,13 @@
 [app]
 
 # (str) Title of your application
-title = 0
+title = Phone Hub
 
 # (str) Package name
-package.name = 0
+package.name = phonehub
 
 # (str) Package domain (needed for android/ios packaging)
-package.domain = org.shipit
+package.domain = org.moonsz
 
 # (str) Source code where the main.py live
 source.dir = .
@@ -28,7 +28,7 @@ source.exclude_dirs = tests, bin, venv, .venv, .git, .github, dist, build, __pyc
 version = 0.1.0
 
 # (list) Application requirements (comma separated)
-requirements = python3,kivy
+requirements = python3,kivy,plyer
 
 # (str) Supported orientation
 orientation = portrait
@@ -46,6 +46,9 @@ android.ndk = 25b
 android.accept_sdk_license = True
 android.archs = arm64-v8a, armeabi-v7a
 android.logcat_filters = *:S python:D
+
+# Разрешения для работы железа (камера, сеть, вибро, уведомления)
+android.permissions = CAMERA,INTERNET,VIBRATE,POST_NOTIFICATIONS,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
 
 # Detected entry: main.py
 
